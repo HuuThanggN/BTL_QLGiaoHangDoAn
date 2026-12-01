@@ -1,0 +1,15 @@
+D:\C#\BTL_QLGiaoHangDoAn\BTL_QLGiaoHangDoAn.Application\bin\Debug\net9.0\BTL_QLGiaoHangDoAn.Application.deps.json
+D:\C#\BTL_QLGiaoHangDoAn\BTL_QLGiaoHangDoAn.Application\bin\Debug\net9.0\BTL_QLGiaoHangDoAn.Application.dll
+D:\C#\BTL_QLGiaoHangDoAn\BTL_QLGiaoHangDoAn.Application\bin\Debug\net9.0\BTL_QLGiaoHangDoAn.Application.pdb
+D:\C#\BTL_QLGiaoHangDoAn\BTL_QLGiaoHangDoAn.Application\bin\Debug\net9.0\BTL_QLGiaoHangDoAn.Domain.dll
+D:\C#\BTL_QLGiaoHangDoAn\BTL_QLGiaoHangDoAn.Application\bin\Debug\net9.0\BTL_QLGiaoHangDoAn.Domain.pdb
+D:\C#\BTL_QLGiaoHangDoAn\BTL_QLGiaoHangDoAn.Application\obj\Debug\net9.0\BTL_QLGiaoHangDoAn.Application.csproj.AssemblyReference.cache
+D:\C#\BTL_QLGiaoHangDoAn\BTL_QLGiaoHangDoAn.Application\obj\Debug\net9.0\BTL_QLGiaoHangDoAn.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\C#\BTL_QLGiaoHangDoAn\BTL_QLGiaoHangDoAn.Application\obj\Debug\net9.0\BTL_QLGiaoHangDoAn.Application.AssemblyInfoInputs.cache
+D:\C#\BTL_QLGiaoHangDoAn\BTL_QLGiaoHangDoAn.Application\obj\Debug\net9.0\BTL_QLGiaoHangDoAn.Application.AssemblyInfo.cs
+D:\C#\BTL_QLGiaoHangDoAn\BTL_QLGiaoHangDoAn.Application\obj\Debug\net9.0\BTL_QLGiaoHangDoAn.Application.csproj.CoreCompileInputs.cache
+D:\C#\BTL_QLGiaoHangDoAn\BTL_QLGiaoHangDoAn.Application\obj\Debug\net9.0\BTL_QLGi.3324350F.Up2Date
+D:\C#\BTL_QLGiaoHangDoAn\BTL_QLGiaoHangDoAn.Application\obj\Debug\net9.0\BTL_QLGiaoHangDoAn.Application.dll
+D:\C#\BTL_QLGiaoHangDoAn\BTL_QLGiaoHangDoAn.Application\obj\Debug\net9.0\refint\BTL_QLGiaoHangDoAn.Application.dll
+D:\C#\BTL_QLGiaoHangDoAn\BTL_QLGiaoHangDoAn.Application\obj\Debug\net9.0\BTL_QLGiaoHangDoAn.Application.pdb
+D:\C#\BTL_QLGiaoHangDoAn\BTL_QLGiaoHangDoAn.Application\obj\Debug\net9.0\ref\BTL_QLGiaoHangDoAn.Application.dll

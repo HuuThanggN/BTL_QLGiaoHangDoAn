@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "+p+uBNH8wns=",
+  "success": true,
+  "projectFilePath": "D:\\C#\\BTL_QLGiaoHangDoAn\\BTL_QLGiaoHangDoAn.Application\\BTL_QLGiaoHangDoAn.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ADMIN\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\9.0.0\\microsoft.extensions.dependencyinjection.abstractions.9.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
