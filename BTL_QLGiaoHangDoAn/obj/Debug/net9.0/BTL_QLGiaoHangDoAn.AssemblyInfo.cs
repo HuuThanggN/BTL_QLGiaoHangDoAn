@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BTL_QLGiaoHangDoAn")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+77a8993b2ed90f09ab7d64e17a1a054ca1e364b0")]
 [assembly: System.Reflection.AssemblyProductAttribute("BTL_QLGiaoHangDoAn")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BTL_QLGiaoHangDoAn")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

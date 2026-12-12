@@ -5,6 +5,19 @@
     "version": "1.0"
   },
   "paths": {
+    "/api/health/database": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "operationId": "CheckDatabaseHealth",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/WeatherForecast": {
       "get": {
         "tags": [
