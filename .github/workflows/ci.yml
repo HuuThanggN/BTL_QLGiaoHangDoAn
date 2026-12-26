@@ -1,0 +1,45 @@
+name: CI - Build, Test & Docker Packaging
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+  workflow_dispatch:
+
+jobs:
+  build-test-docker:
+    name: Build, Unit/Integration Tests & Docker Image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore Solution
+        run: dotnet restore BTL_QLGiaoHangDoAn.sln
+
+      - name: Build Solution (Release)
+        run: dotnet build BTL_QLGiaoHangDoAn.sln --configuration Release --no-restore
+
+      - name: Run Unit Tests
+        run: >
+          dotnet test tests/BTL_QLGiaoHangDoAn.UnitTests/BTL_QLGiaoHangDoAn.UnitTests.csproj
+          --configuration Release
+          --no-build
+          --verbosity normal
+
+      - name: Run Integration Tests (SQLite In-Memory)
+        run: >
+          dotnet test tests/BTL_QLGiaoHangDoAn.IntegrationTests/BTL_QLGiaoHangDoAn.IntegrationTests.csproj
+          --configuration Release
+          --no-build
+          --verbosity normal
+
+      - name: Verify Docker Image Build
+        run: docker build -f Dockerfile -t btl-qlgiaohangdoan-api:ci-test .
