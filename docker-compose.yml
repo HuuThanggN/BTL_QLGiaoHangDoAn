@@ -1,0 +1,57 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: fooddelivery-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+    networks:
+      - fooddelivery-net
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fooddelivery-api
+    ports:
+      - "5291:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Server=${SQL_HOST:-host.docker.internal},${SQL_PORT:-1433};Database=${SQL_DATABASE:-BTL_QLGiaoHangDoAn};User Id=${SQL_USER:?Vui long cau hinh SQL_USER trong file .env};Password=${SQL_PASSWORD:?Vui long cau hinh SQL_PASSWORD trong file .env};TrustServerCertificate=True;Encrypt=Optional;"
+      JwtSettings__SecretKey: "${JWT_SECRET_KEY:?Vui long cau hinh JWT_SECRET_KEY (>= 32 ky tu) trong file .env}"
+      JwtSettings__Issuer: "${JWT_ISSUER:-BTL_QLGiaoHangDoAn.API}"
+      JwtSettings__Audience: "${JWT_AUDIENCE:-BTL_QLGiaoHangDoAn.Client}"
+      JwtSettings__AccessTokenExpirationMinutes: "${JWT_ACCESS_TOKEN_MINUTES:-15}"
+      JwtSettings__RefreshTokenExpirationDays: "${JWT_REFRESH_TOKEN_DAYS:-7}"
+      RedisSettings__Enabled: "true"
+      RedisSettings__ConnectionString: "redis:6379,abortConnect=false,connectTimeout=5000,syncTimeout=5000"
+      RedisSettings__EnableSignalRBackplane: "true"
+      CorsSettings__AllowedOrigins__0: "${CORS_ORIGIN_0:-http://localhost:3000}"
+      CorsSettings__AllowedOrigins__1: "${CORS_ORIGIN_1:-http://localhost:5500}"
+      CorsSettings__AllowedOrigins__2: "${CORS_ORIGIN_2:-http://127.0.0.1:5500}"
+    volumes:
+      - api-logs:/app/Logs
+    restart: unless-stopped
+    networks:
+      - fooddelivery-net
+
+volumes:
+  redis-data:
+  api-logs:
+
+networks:
+  fooddelivery-net:
+    driver: bridge

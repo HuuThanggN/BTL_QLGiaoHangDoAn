@@ -17,7 +17,7 @@ public class NhatKyHeThongConfiguration : IEntityTypeConfiguration<NhatKyHeThong
         builder.Property(x => x.HanhDong).HasMaxLength(100).IsRequired();
         builder.Property(x => x.BangDuLieu).HasMaxLength(100);
         builder.Property(x => x.KhoaBanGhi).HasMaxLength(100);
-        builder.Property(x => x.MoTa).HasMaxLength(1000);
+        builder.Property(x => x.MoTa).HasColumnType("nvarchar(max)");
         builder.Property(x => x.DiaChiIP).HasMaxLength(45);
         builder.Property(x => x.ThoiGian).HasColumnType("datetime2").IsRequired();
 

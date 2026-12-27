@@ -1,0 +1,25 @@
+# Git & IDE
+.git
+.gitignore
+.gitattributes
+.vs
+*.user
+*.suo
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# Build outputs & Logs
+**/bin
+**/obj
+Logs
+logs
+TestResults
+
+# Tests & Docs (không đưa vào runtime image)
+tests
+*.md
+Dockerfile
+docker-compose*.yml

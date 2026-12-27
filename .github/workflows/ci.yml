@@ -28,18 +28,10 @@ jobs:
         run: dotnet build BTL_QLGiaoHangDoAn.sln --configuration Release --no-restore
 
       - name: Run Unit Tests
-        run: >
-          dotnet test tests/BTL_QLGiaoHangDoAn.UnitTests/BTL_QLGiaoHangDoAn.UnitTests.csproj
-          --configuration Release
-          --no-build
-          --verbosity normal
+        run: dotnet test tests/BTL_QLGiaoHangDoAn.UnitTests/BTL_QLGiaoHangDoAn.UnitTests.csproj --configuration Release --no-build --verbosity normal
 
       - name: Run Integration Tests (SQLite In-Memory)
-        run: >
-          dotnet test tests/BTL_QLGiaoHangDoAn.IntegrationTests/BTL_QLGiaoHangDoAn.IntegrationTests.csproj
-          --configuration Release
-          --no-build
-          --verbosity normal
+        run: dotnet test tests/BTL_QLGiaoHangDoAn.IntegrationTests/BTL_QLGiaoHangDoAn.IntegrationTests.csproj --configuration Release --no-build --verbosity normal
 
       - name: Verify Docker Image Build
         run: docker build -f Dockerfile -t btl-qlgiaohangdoan-api:ci-test .

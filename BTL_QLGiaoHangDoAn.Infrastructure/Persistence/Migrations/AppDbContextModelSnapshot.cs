@@ -549,8 +549,7 @@ namespace BTL_QLGiaoHangDoAn.Infrastructure.Persistence.Migrations
                         .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("MoTa")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("NguoiDungId")
                         .HasColumnType("int");
